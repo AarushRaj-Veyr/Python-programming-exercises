@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = Path(__file__).resolve().parent
 ARTICLE = ROOT / "100+ Python challenging programming exercises for Python 3.md"
 
+
 def validate_output(actual, expected):
     if actual != expected:
         raise AssertionError(
@@ -15,24 +16,39 @@ def validate_output(actual, expected):
             f"Actual:\n{actual}"
         )
 
+
+def extract_block(section, language):
+    match = re.search(
+        rf"```{re.escape(language)}[ \t]*\r?\n(.*?)\r?\n```",
+        section,
+        re.DOTALL
+    )
+
+    if not match:
+        raise AssertionError(
+            f"Could not find the published {language} block."
+        )
+
+    return match.group(1) + "\n"
+
+
 def main():
     article_text = ARTICLE.read_text(encoding="utf-8")
+
     start = article_text.index("### Question 86")
     end = article_text.index("### Question 87", start)
     section = article_text[start:end]
 
-    match = re.search(
-        r"```python[ \t]*\r?\n(.*?)\r?\n```",
-        section,
-        re.DOTALL
+    code = extract_block(section, "python").replace("\u00a0", " ")
+    published_output = extract_block(section, "text")
+
+    (WORK / "extracted.py").write_text(
+        code, encoding="utf-8"
     )
-    if not match:
-        raise AssertionError("Could not find the published Python example.")
 
-    code = match.group(1).replace("\u00a0", " ")
-    (WORK / "extracted.py").write_text(code + "\n", encoding="utf-8")
-
-    expected = (WORK / "expected.txt").read_text(encoding="utf-8")
+    expected = (WORK / "expected.txt").read_text(
+        encoding="utf-8"
+    )
 
     result = subprocess.run(
         [sys.executable, "-"],
@@ -48,11 +64,19 @@ def main():
         )
 
     actual = result.stdout
-    (WORK / "actual.txt").write_text(actual, encoding="utf-8")
 
-    validate_output(actual, expected)
+    (WORK / "actual.txt").write_text(
+        actual, encoding="utf-8"
+    )
+
+    # Compare executed code with the output published in the article.
+    validate_output(actual, published_output)
+
+    # Also verify that the saved evidence matches the article.
+    validate_output(published_output, expected)
 
     lines = actual.splitlines()
+
     if len(lines) != 8:
         raise AssertionError(f"Expected 8 sentences, got {len(lines)}.")
 
@@ -63,22 +87,26 @@ def main():
         raise AssertionError("Last combination is incorrect.")
 
     print("PASS: Actual published example executed.")
-    print("PASS: Exact generated output matches.")
+    print("PASS: Executed output matches the article's text block.")
+    print("PASS: Article output matches expected.txt.")
     print("PASS: All 8 combinations generated.")
-    print("PASS: First intermediate combination verified.")
+    print("PASS: First and last combinations verified.")
 
-    deliberately_wrong = actual.replace(
+    # Negative test: corrupt a copy of the article's output block.
+    corrupted_section = section.replace(
         "I Play Hockey.", "I Play Chess.", 1
     )
+    corrupted_output = extract_block(corrupted_section, "text")
 
     try:
-        validate_output(deliberately_wrong, expected)
+        validate_output(actual, corrupted_output)
     except AssertionError:
-        print("PASS: Deliberately incorrect output was rejected.")
+        print("PASS: Corrupted article output was rejected.")
     else:
         raise AssertionError(
-            "Negative test failed: incorrect output was accepted."
+            "Negative test failed: corrupted article output was accepted."
         )
+
 
 if __name__ == "__main__":
     main()
