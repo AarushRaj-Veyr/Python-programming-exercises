@@ -1907,6 +1907,30 @@ for i in range(len(subjects)):
             print(sentence)
 ```
 
+Generated output:
+
+```text
+I Play Hockey.
+I Play Football.
+I Love Hockey.
+I Love Football.
+You Play Hockey.
+You Play Football.
+You Love Hockey.
+You Love Football.
+```
+
+How the nested loops work:
+
+For the first combination, `i = 0`, `j = 0`, and `k = 0`.
+The indexed values are `subjects[0] = "I"`, `verbs[0] = "Play"`,
+and `objects[0] = "Hockey"`. Therefore, the first sentence is
+`I Play Hockey.`
+
+Each of the three lists has two elements, so the loops generate
+2 × 2 × 2 = 8 combinations.
+
+
 ### Question 87
 Please write a program to print the list after removing delete even numbers in [5,6,77,45,22,12,24].
 
