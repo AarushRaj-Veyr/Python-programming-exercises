@@ -2002,12 +2002,15 @@ print(li)
 ```
 
 ### Question 94
+
 With a given list [12,24,35,24,88,120,155,88,120,155], write a program to print this list after removing all duplicate values with original order reserved.
 
 Hints:
+
 Use set() to store a number of values without duplicate.
 
 Solution:
+
 ```python
 def removeDuplicate( li ):
     newli=[]
@@ -2016,12 +2019,53 @@ def removeDuplicate( li ):
         if item not in seen:
             seen.add( item )
             newli.append(item)
-
     return newli
 
 li=[12,24,35,24,88,120,155,88,120,155]
 print(removeDuplicate(li))
+print(removeDuplicate([7, 7]))
 ```
+
+Generated output:
+
+```text
+[12, 24, 35, 88, 120, 155]
+[7]
+```
+
+### Alternative implementation: List membership
+
+This alternative uses a list instead of a set to track previously encountered values.
+
+```python
+def removeDuplicateAlternative(li):
+    unique = []
+    for item in li:
+        if item not in unique:
+            unique.append(item)
+    return unique
+
+li=[12,24,35,24,88,120,155,88,120,155]
+print(removeDuplicateAlternative(li))
+print(removeDuplicateAlternative([7, 7]))
+```
+
+Generated output:
+
+```text
+[12, 24, 35, 88, 120, 155]
+[7]
+```
+
+### Comparison and intermediate state
+
+Both methods preserve the first occurrence of each value.
+
+In the published method, after processing the first three items, `seen` contains {12, 24, 35} and `newli` contains [12, 24, 35]. When the second 24 appears, the set detects that it has already been encountered, so it is skipped.
+
+The alternative stores accepted values directly in `unique`. It checks each new item against that list.
+
+Set membership is typically O(1) on average, making the published method O(n) overall. List membership can require scanning previously accepted values, making the alternative O(n²) overall. Both use O(n) additional space.
 
 ### Question 95
 Define a class Person and its two child classes: Male and Female. All classes have a method "getGender" which can print "Male" for Male class and "Female" for Female class.
