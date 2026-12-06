@@ -22,9 +22,14 @@ The checker extracts the actual fenced `printList` example from the Question
 37 section of the article, executes it with Python, checks the exact printed
 output and verifies that a deliberately corrupted result is rejected.
 
+The checker also tests the smallest range case by transforming the
+extracted range(1, 21) into range(1, 2). It verifies that the output
+is [1].
+
 ## Evidence
 - `extracted.py`: code extracted from the article.
 - `expected.txt`: expected printed output.
 - `actual.txt`: captured output from the published example.
 - `input.txt`: intentionally empty because the function takes no input.
 - `tool-versions.txt`: runtime and platform information.
+- boundary-actual.txt: captured output from the smallest range test.
