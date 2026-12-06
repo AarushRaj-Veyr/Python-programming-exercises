@@ -1188,6 +1188,14 @@ anAmerican.printNationality()
 American.printNationality()
 ```
 
+Output:
+```text
+America
+America
+```
+
+Because `printNationality()` is a static method, it can be called through an instance or directly through the class without an implicit `self` argument.
+
 ### Question 51
 Define a class named American and its subclass NewYorker. 
 
