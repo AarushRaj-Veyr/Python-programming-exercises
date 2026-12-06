@@ -891,6 +891,20 @@ def printDict():
 printDict()
 ```
 
+**Expected output:**
+
+```text
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81, 10: 100, 11: 121, 12: 144, 13: 169, 14: 196, 15: 225, 16: 256, 17: 289, 18: 324, 19: 361, 20: 400}
+```
+
+**Invariant:**
+
+For every key `k` from 1 through 20, the dictionary stores `k ** 2` as its value. The dictionary has exactly 20 entries and its type is `dict`.
+
+**Smallest boundary case:**
+
+The smallest one-iteration range is `range(1, 2)`. It produces `{1: 1}` because the stop value is excluded.
+
 ### Question 35
 Define a function which can generate a dictionary where the keys are numbers between 1 and 20 (both included) and the values are square of keys. The function should just print the values only.
 
