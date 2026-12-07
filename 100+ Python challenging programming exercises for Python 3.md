@@ -968,6 +968,36 @@ def printList():
 
 printList()
 ```
+
+**Output:**
+
+```text
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400]
+```
+
+**Explanation:**
+
+The function takes no arguments. The `range(1, 21)` loop starts at 1 and stops before 21, so it runs 20 times. The first iteration produces 1 ** 2 = 1, and the last produces 20 ** 2 = 400. Therefore, the list contains the squares of integers from 1 through 20.
+
+**Boundary case:**
+
+The first iteration uses `i = 1`, so `i ** 2` equals `1`.
+
+For the smallest range example, `range(1, 2)` starts at 1 and stops before 2. Therefore, it runs exactly once.
+
+```python
+for i in range(1, 2):
+    print(i, i ** 2)
+```
+
+**Output:**
+
+```text
+1 1
+```
+
+The stop value is excluded. The range bounds determine which values are processed.
+
 ### Question 38
 Define a function which can generate a list where the values are square of numbers between 1 and 20 (both included). Then the function needs to print the first 5 elements in the list.
 
