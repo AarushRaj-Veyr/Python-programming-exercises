@@ -414,6 +414,14 @@ Suppose the following input is supplied to the program:
 Then, the output should be:
 1,3,5,7,9
 
+Additional example:
+
+Input:
+0
+
+Output:
+(empty line)
+
 Hints:
 In case of input data being supplied to the question, it should be assumed to be a console input.
 
