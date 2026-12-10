@@ -789,19 +789,37 @@ printValue(3)
 ```
 
 ### Question 28
-Define a function that can convert a integer into a string and print it in console.
+
+Define a function that can convert an integer into a string and print it in the console.
 
 Hints:
 
-Use str() to convert a number to string.
+Use `str()` to convert a number to a string.
 
 Solution
+
 ```python
 def printValue(n):
-    print(str(n))
+    value_as_text = str(n)  # Convert the integer into a string.
+    print(value_as_text)
 
 printValue(3)
+printValue(0)
 ```
+
+Intermediate values:
+
+- `printValue(3)`: `n` is `3` (`int`); `value_as_text` becomes `"3"` (`str`).
+- `printValue(0)`: `n` is `0` (`int`); `value_as_text` becomes `"0"` (`str`).
+
+Output:
+
+```text
+3
+0
+```
+
+Here, `0` is the smallest non-negative integer used as the additional example.
 
 ### Question 29
 Define a function that can receive two integral numbers in string form and compute their sum and then print it in console.

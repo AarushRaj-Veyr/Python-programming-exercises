@@ -1,0 +1,7 @@
+Function calls from the published example:
+printValue(3)
+
+Additional boundary example:
+printValue(0)
+
+Standard input: not required.
