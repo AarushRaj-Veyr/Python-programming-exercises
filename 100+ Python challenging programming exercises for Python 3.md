@@ -207,22 +207,64 @@ print(multilist)
 ```
 
 ### Question 8
+
 Level 2
 
 Question:
-Write a program that accepts a comma separated sequence of words as input and prints the words in a comma-separated sequence after sorting them alphabetically.
+
+Write a program that accepts a comma-separated sequence of words as input and prints the words in a comma-separated sequence after sorting them alphabetically.
+
 Suppose the following input is supplied to the program:
+
+```text
 without,hello,bag,world
+```
+
 Then, the output should be:
+
+```text
 bag,hello,without,world
+```
+
+Additional example:
+
+Input:
+```text
+hello
+```
+
+Output:
+```text
+hello
+```
+
+Explanation:
+
+1. `input()` reads the input as a string.
+2. `split(',')` separates the string into a list of strings.
+3. `sort()` sorts the list alphabetically in place.
+4. `','.join(items)` combines the sorted words using commas.
+5. `print()` displays the resulting string.
+
+For the published example, the list changes from `['without', 'hello', 'bag', 'world']` to `['bag', 'hello', 'without', 'world']`.
+
+Boundary behavior:
+
+If the input is an empty line, `split(',')` produces `['']`, not an empty list. Joining that list produces an empty string, so the program prints a blank line.
+
+Remember: `sort()` modifies the existing list and returns `None`. Do not assign its return value back to `items`.
 
 Hints:
+
 In case of input data being supplied to the question, it should be assumed to be a console input.
 
 Solution:
+
 ```python
 items=[x for x in input().split(',')]
+
 items.sort()
+
 print(','.join(items))
 ```
 
