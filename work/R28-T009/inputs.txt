@@ -1,0 +1,3 @@
+This is a fixed-data exercise; no console input is required.
+Published list: [12,24,35,70,88,120,155]
+Smallest example list: [10,20,30,40,50,60]

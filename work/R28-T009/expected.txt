@@ -1,0 +1,5 @@
+Published output: [24, 35, 70, 155]
+Smallest example output: [20, 30, 40]
+Original list remains unchanged.
+Result is a distinct list object of type list.
+Deliberately incorrect condition must produce a different result.
