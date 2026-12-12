@@ -1,0 +1,7 @@
+Published stdout: '[24, 35, 70, 155]\n'
+Smallest stdout: '[20, 30, 40]\n'
+Copy experiment stdout:
+[12, 24, 35, 70, 88, 120, 155] [24, 35, 70, 155] False
+list
+[24, 35, 70, 155]
+Wrong mutation stdout: '[24, 35, 70, 120, 155]\n'
