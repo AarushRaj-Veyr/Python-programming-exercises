@@ -1,0 +1,11 @@
+Test 1 — Published example
+without,hello,bag,world
+
+Test 2 — Smallest supported input
+hello
+
+Test 3 — Empty input line
+(empty line)
+
+Test 4 — Deliberately incorrect mutation
+without,hello,bag,world
