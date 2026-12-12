@@ -1,0 +1,14 @@
+Published example
+Input: 'without,hello,bag,world\n'
+Expected stdout: 'bag,hello,without,world\n'
+Actual stdout: 'bag,hello,without,world\n'
+
+Single-word input
+Input: 'hello\n'
+Expected stdout: 'hello\n'
+Actual stdout: 'hello\n'
+
+Empty input line
+Input: '\n'
+Expected stdout: '\n'
+Actual stdout: '\n'
