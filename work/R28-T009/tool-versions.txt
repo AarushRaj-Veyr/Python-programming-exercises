@@ -1,0 +1,6 @@
+Operating System: macOS 27.2.1
+Build: 26B131
+Python: Python 3.14.7
+Git: git version 2.54.0 (Apple Git-157)
+Checker: work/R28-T009/check.py
+Source: 100+ Python challenging programming exercises for Python 3.md
