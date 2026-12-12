@@ -2117,13 +2117,73 @@ print(array)
 ```
 
 ### Question 91
-By using list comprehension, please write a program to print the list after removing the 0th,4th,5th numbers in [12,24,35,70,88,120,155].
 
-Hints:
-Use list comprehension to delete a bunch of element from a list.
-Use enumerate() to get (index, value) tuple.
 
-Solution:
+**Question:**
+
+By using list comprehension, write a program to print the list after removing the elements at indices 0, 4, and 5 from `[12,24,35,70,88,120,155]`.
+
+**Published example:**
+
+The program uses the following fixed list:
+
+```python
+[12,24,35,70,88,120,155]
+```
+
+Expected output:
+
+```text
+[24, 35, 70, 155]
+```
+
+**Additional smallest example:**
+
+The smallest list containing all three targeted indices has six elements:
+
+```text
+[10, 20, 30, 40, 50, 60]
+```
+
+Expected output:
+
+```text
+[20, 30, 40]
+```
+
+**Explanation:**
+
+1. `enumerate(li)` produces pairs containing each element's index and value.
+2. `if i not in (0,4,5)` keeps elements whose indices are not 0, 4, or 5.
+3. The list comprehension creates a new list containing only the retained elements.
+4. Assigning this new list to `li` changes what the variable refers to.
+
+**Intermediate state for the published example:**
+
+| Index | Value | Kept? |
+|---:|---:|---|
+| 0 | 12 | No |
+| 1 | 24 | Yes |
+| 2 | 35 | Yes |
+| 3 | 70 | Yes |
+| 4 | 88 | No |
+| 5 | 120 | No |
+| 6 | 155 | Yes |
+
+Result: `[24, 35, 70, 155]`.
+
+**Time and space complexity:**
+
+- Time: \(O(n)\). The list is traversed once, with a constant number of index comparisons per element.
+- Auxiliary space: \(O(n)\). The list comprehension creates a new result list containing the retained elements.
+- This is not an in-place deletion operation. The original list object remains unchanged by the comprehension; the variable `li` is reassigned to the new list.
+
+**Small experiment:**
+
+Keep a reference to the original list before the comprehension and compare object identity afterward. The original object remains unchanged, while the result is a distinct list. This demonstrates copy behavior rather than a view or in-place modification.
+
+**Solution:**
+
 ```python
 li = [12,24,35,70,88,120,155]
 li = [x for (i,x) in enumerate(li) if i not in (0,4,5)]
