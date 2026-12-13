@@ -1241,19 +1241,99 @@ print(squaredNumbers)
 ```
 
 ### Question 47
-Write a program which can map() and filter() to make a list whose elements are square of even number in [1,2,3,4,5,6,7,8,9,10].
 
-Hints
-Use map() to generate a list.
-Use filter() to filter elements of a list.
-Use lambda to define anonymous functions.
+**Question:**
 
-Solution
+Write a program using `map()` and `filter()` to create an iterator whose elements are the squares of even numbers in `[1,2,3,4,5,6,7,8,9,10]`.
+
+**Published example:**
+
+Input list:
+
+```python
+[1,2,3,4,5,6,7,8,9,10]
+```
+
+The published solution prints the `map` object itself. Its output has this form (the memory address varies between executions):
+
+```text
+<map object at 0x...>
+```
+
+When the iterator is consumed, the resulting values are:
+
+```text
+[4, 16, 36, 64, 100]
+```
+
+**Additional smallest example:**
+
+The smallest positive even-number input that produces one squared result is:
+
+```python
+[2]
+```
+
+After consuming the iterator, the output is:
+
+```text
+[4]
+```
+
+**Explanation:**
+
+1. `filter(lambda x: x%2==0, li)` selects only even numbers.
+2. For the published input, the filtered values are `2, 4, 6, 8, 10`.
+3. `map(lambda x: x**2, ...)` squares each selected value.
+4. The resulting values are `4, 16, 36, 64, 100`.
+5. In Python 3, `map()` returns a lazy iterator rather than a list. The operations are evaluated when the iterator is consumed.
+6. Therefore, `print(evenNumbers)` displays the map object's representation, not its calculated values.
+
+**Intermediate state for the published example:**
+
+| Stage | Values |
+|---|---|
+| Original list | `[1,2,3,4,5,6,7,8,9,10]` |
+| After filtering | `[2,4,6,8,10]` |
+| After mapping (when consumed) | `[4,16,36,64,100]` |
+
+**Time and space complexity:**
+
+- Iterator creation: \(O(1)\) setup time.
+- Full traversal: \(O(n)\) time, where \(n\) is the number of input elements.
+- Auxiliary space: \(O(1)\) for the lazy iterator pipeline, excluding any materialized output list.
+- Converting the iterator to a list requires \(O(k)\) additional space, where \(k\) is the number of retained elements.
+
+**Small experiment:**
+
+Use the same published solution and inspect the iterator before and after consuming it:
+
+```python
+li = [1,2,3,4,5,6,7,8,9,10]
+evenNumbers = map(lambda x: x**2, filter(lambda x: x%2==0, li))
+
+print(type(evenNumbers).__name__)
+print(list(evenNumbers))
+```
+
+Expected output:
+
+```text
+map
+[4, 16, 36, 64, 100]
+```
+
+The first print confirms that `map()` returns a map iterator. The second consumes that iterator and produces a list of squared even numbers.
+
+**Solution:**
+
 ```python
 li = [1,2,3,4,5,6,7,8,9,10]
 evenNumbers = map(lambda x: x**2, filter(lambda x: x%2==0, li))
 print(evenNumbers)
 ```
+
+
 ### Question 48
 Write a program which can filter() to make a list whose elements are even number between 1 and 20 (both included).
 
