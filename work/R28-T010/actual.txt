@@ -1,0 +1,20 @@
+Published solution output:
+<map object at 0x103647ac0>
+
+Consumed published iterator:
+[4, 16, 36, 64, 100]
+
+Smallest input output:
+[4]
+
+Experiment output:
+map
+[4, 16, 36, 64, 100]
+
+Mutant output:
+[1, 9, 25, 49, 81]
+PASS: Published solution prints a map object.
+PASS: Published iterator produces the expected squares.
+PASS: Smallest input [2] produces [4].
+PASS: Documented experiment output is correct.
+PASS: One-operation mutant is distinguished from the correct solution.

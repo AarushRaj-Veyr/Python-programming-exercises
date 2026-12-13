@@ -1,0 +1,15 @@
+Published solution:
+A map object representation: <map object at 0x...>
+
+Consumed published iterator:
+[4, 16, 36, 64, 100]
+
+Smallest input [2], consumed:
+[4]
+
+Experiment:
+map
+[4, 16, 36, 64, 100]
+
+Mutant (odd-number filter):
+[1, 9, 25, 49, 81]
